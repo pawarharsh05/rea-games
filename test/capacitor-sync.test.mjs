@@ -67,3 +67,22 @@ test("every game offered is a game with a play page, and the config reads www", 
   const cfg = JSON.parse(fs.readFileSync(path.join(app, "capacitor.config.json"), "utf8"));
   assert.equal(cfg.webDir, "www");
 });
+
+test("the copied pages are exactly the GAMES list, not every docs/play page", () => {
+  const playDir = tmp();
+  const out = tmp();
+  try {
+    // Create a play page for every game and one extra page that is not offered in the app.
+    for (const g of GAMES) fs.writeFileSync(path.join(playDir, `${g.id}.html`), `<p>${g.id}</p>`);
+    fs.writeFileSync(path.join(playDir, "bricks.html"), "<p>bricks</p>");
+
+    const copied = syncWeb({ playDir, outDir: out });
+
+    assert.deepEqual(copied, GAMES.map((g) => `play/${g.id}.html`));
+    assert.deepEqual(fs.readdirSync(path.join(out, "play")).sort(), GAMES.map((g) => `${g.id}.html`).sort());
+    assert.ok(!fs.existsSync(path.join(out, "play", "bricks.html")));
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+    fs.rmSync(playDir, { recursive: true, force: true });
+  }
+});
