@@ -206,9 +206,7 @@ Godot or Bevy port yet. The game is called "rocks" because Asteroids is a tradem
 
 ## Capacitor app (Android)
 
-`apps/capacitor` wraps the 2048, Dino, Canvas Bird and Blocks play pages in a Capacitor 9 app. `scripts/sync-web.mjs` copies
-`docs/play/*.html` into `www/` byte for byte (`test/capacitor-sync.test.mjs` checks that), and a start page lists the four games, so
-`verify all --port web` (all 10 games identical on 2026-12-06) covers the game logic the app runs. No game file was changed.
+`apps/capacitor` wraps four games in a Capacitor 9 app: 2048, Dino, Canvas Bird and Blocks. `scripts/sync-web.mjs` copies only the four play pages listed in its `GAMES` array into `www/play/` byte for byte; it does not copy every `docs/play/*.html` page. The six other play pages are not included in the app. `test/capacitor-sync.test.mjs` checks that the copied files are exactly the `GAMES` pages, so the list and the test stay in agreement. The app's start page links the same four games.
 
 Built and run on Windows 11 with Gradle 9.8.2, JDK 21 and the Android 15 (API 35) Pixel 8 Pro emulator, on 2026-12-06. Tried with
 touch (adb taps and swipes, screenshots in the pull request): the start page opens each game; 2048 played by swipe to "Game over";
